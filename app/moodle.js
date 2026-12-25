@@ -11,7 +11,9 @@ export class Expired extends Problem {
 }
 
 function moodleError({ errorcode, error, message }) {
-  if (['invalidtoken', 'servicerequireslogin', 'requireloginerror'].includes(errorcode)) return new Expired();
+  if (errorcode === 'invalidtoken') return new Expired();
+  // Въпреки името си идва и с валиден ключ: курсът или дейността са скрити или още не са отворени за теб.
+  if (errorcode === 'requireloginerror') return new Problem('Moodle още не ти дава достъп до това.');
   if (errorcode === 'invalidlogin') return new Problem('Грешно потребителско име или парола.');
   if (['usernotfullysetup', 'sitepolicynotagreed'].includes(errorcode)) {
     return new Problem('Moodle иска първо да довършиш профила си. Влез веднъж по обичайния начин и опитай пак.');

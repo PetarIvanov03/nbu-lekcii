@@ -160,8 +160,10 @@ class Http:
 
 def moodle_error(answer):
     code = answer.get("errorcode")
-    if code in ("invalidtoken", "invalidsesskey", "servicerequireslogin", "requireloginerror"):
+    if code == "invalidtoken":
         return Expired()
+    if code == "requireloginerror":  # идва и с валиден ключ: курсът или дейността са скрити или още не са отворени за теб
+        return Problem("Moodle още не ти дава достъп до това.")
     if code == "invalidlogin":
         return BadLogin("Грешно потребителско име или парола.")
     if code in ("usernotfullysetup", "sitepolicynotagreed"):
