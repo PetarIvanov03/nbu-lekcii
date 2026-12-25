@@ -8,6 +8,8 @@ import { Folder, INDEX, Zip, save } from './save.js';
 const HERE = new URL('.', import.meta.url);
 const CAN_FOLDER = 'showDirectoryPicker' in window;
 const FOLDER = 'НБУ лекции';
+// Страницата за проблеми е на автора, затова линкът към нея не излиза в чуждо копие (fork).
+const REPORT = HERE.hostname === 'petarivanov03.github.io' && `${HERE.origin}/portfolio/report/?app=nbu`;
 const LIMITS = [['0', 'всички файлове'], ['50', 'файлове до 50 MB'], ['200', 'файлове до 200 MB'], ['1000', 'файлове до 1 GB']];
 
 const app = {
@@ -135,6 +137,8 @@ async function build() {
 
 const closeButton = () => h('button', { class: 'icon', type: 'button', 'aria-label': 'Затвори и се върни в Moodle', title: 'Затвори', onclick: () => dialog.close() }, icon('close'));
 
+const reportLink = () => REPORT && h('p', { class: 'report' }, h('a', { href: REPORT, target: '_blank', rel: 'noopener noreferrer' }, 'Докладвай проблем'));
+
 function drawWait(text, ...more) {
   dialog.className = 'plain';
   fill(dialog, h('header', {}, h('b', { class: 'logo' }, 'НБУ лекции'), closeButton()),
@@ -153,7 +157,7 @@ async function enter(signingIn) {
     const key = app.site?.key ?? saved.get('key');
     return drawWait(error instanceof Problem ? error.message : `Нещо се обърка: ${error.message}`, h('p', {}, h('button', {
       class: 'main', type: 'button', onclick: () => { drawWait('Свързва се с Moodle…'); enter(Moodle.withKey(key)); },
-    }, 'Опитай пак')));
+    }, 'Опитай пак')), reportLink());
   }
   drawApp();
   await readCourses();
@@ -207,7 +211,7 @@ function drawSignIn(message = '') {
   h('label', {}, 'Парола', h('input', { name: 'password', type: 'password', autocomplete: 'current-password', required: true })),
   h('label', { class: 'check' }, h('input', { name: 'remember', type: 'checkbox' }),
     h('span', {}, 'Запомни ме на този компютър', h('small', {}, 'Пази се ключ за достъп, а не паролата. Не го отмятай на чужд компютър.'))),
-  problem, button);
+  problem, button, reportLink());
   dialog.className = 'plain';
   fill(dialog, h('header', {}, h('b', { class: 'logo' }, 'НБУ лекции'), closeButton()), form);
   if (dialog.open) form.elements.username.focus();
@@ -346,7 +350,7 @@ function drawNav() {
   if (bar.isConnected) sync();
 
   fill(nav, h('div', { class: 'first' }, row('recent', 'Последно качени')),
-    courses.length > 0 && [h('label', { class: 'all' }, h('span', { class: 'pick' }, all), 'Всички курсове'), h('ul', {}, rows)]);
+    courses.length > 0 && [h('label', { class: 'all' }, h('span', { class: 'pick' }, all), 'Всички курсове'), h('ul', {}, rows)], reportLink());
 }
 
 function pick(course, on) {
