@@ -320,43 +320,33 @@ function show(view) {
   main.focus({ preventScroll: true });
 }
 
-/** Семестърът според началната дата на курса в Moodle. */
-function term({ start }) {
-  if (!start) return 'Без начална дата';
-  const date = new Date(start * 1000), year = date.getFullYear();
-  return date.getMonth() >= 7 ? `Есенен семестър ${year}/${year + 1}` : `Пролетен семестър ${year - 1}/${year}`;
-}
-
 function drawNav() {
   metas = new Map();
-  const terms = Map.groupBy([...app.courses].sort((a, b) => b.start - a.start), term);
+  const courses = app.courses.toSorted((a, b) => a.name.localeCompare(b.name, 'bg', { numeric: true })); // името започва с кода
   const row = (view, ...kids) => h('button', { class: 'open', type: 'button', 'data-view': view.id ?? view, 'aria-current': app.view === view && 'true', onclick: () => show(view) }, kids);
 
-  const group = ([name, courses]) => {
-    const boxes = [];
-    const all = h('input', {
-      type: 'checkbox', 'aria-label': `Избери всички от „${name}“`,
-      onchange: () => { courses.forEach((course, i) => { boxes[i].checked = all.checked; pick(course, all.checked); }); sync(); },
-    });
-    const sync = () => {
-      const on = boxes.filter((box) => box.checked).length;
-      all.checked = on === boxes.length;
-      all.indeterminate = on > 0 && on < boxes.length;
-      drawBar();
-    };
-    const rows = courses.sort((a, b) => a.name.localeCompare(b.name, 'bg')).map((course) => {
-      const box = h('input', { type: 'checkbox', checked: !app.skip.has(course.id), 'aria-label': `Избери „${course.name}“`, onchange: () => { pick(course, box.checked); sync(); } });
-      const meta = h('small', {}, courseMeta(course));
-      boxes.push(box);
-      metas.set(course.id, meta);
-      return h('li', {}, h('label', { class: 'pick' }, box), row(course, course.name, meta));
-    });
-    const section = h('section', {}, h('h2', {}, h('label', { class: 'pick' }, all), name), h('ul', {}, rows));
-    if (bar.isConnected) sync();
-    return section;
+  const boxes = [];
+  const all = h('input', {
+    type: 'checkbox',
+    onchange: () => { courses.forEach((course, i) => { boxes[i].checked = all.checked; pick(course, all.checked); }); sync(); },
+  });
+  const sync = () => {
+    const on = boxes.filter((box) => box.checked).length;
+    all.checked = on === boxes.length;
+    all.indeterminate = on > 0 && on < boxes.length;
+    drawBar();
   };
+  const rows = courses.map((course) => {
+    const box = h('input', { type: 'checkbox', checked: !app.skip.has(course.id), 'aria-label': `Избери „${course.name}“`, onchange: () => { pick(course, box.checked); sync(); } });
+    const meta = h('small', {}, courseMeta(course));
+    boxes.push(box);
+    metas.set(course.id, meta);
+    return h('li', {}, h('label', { class: 'pick' }, box), row(course, course.name, meta));
+  });
+  if (bar.isConnected) sync();
 
-  fill(nav, h('div', { class: 'first' }, row('recent', 'Последно качени')), [...terms].map(group));
+  fill(nav, h('div', { class: 'first' }, row('recent', 'Последно качени')),
+    courses.length > 0 && [h('label', { class: 'all' }, h('span', { class: 'pick' }, all), 'Всички курсове'), h('ul', {}, rows)]);
 }
 
 function pick(course, on) {
