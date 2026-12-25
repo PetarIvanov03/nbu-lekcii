@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>НБУ лекции</title>
+  <meta name="description" content="Отметка за браузъра, която показва курсовете ти в Moodle на НБУ накуп, търси в тях и записва материалите в папка.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" type="module"></script>
+</head>
+<body>
+  <p class="drop" role="status" hidden>Пусни го точно тук горе, в лентата с отметки</p>
+
+  <header>
+    <div class="wide">
+      <h1>Всички лекции от&nbsp;Moodle на&nbsp;НБУ, подредени в&nbsp;една папка</h1>
+      <p class="lead">Отметка за браузъра. Показва курсовете ти накуп, търси във всички материали и ги записва на компютъра, а следващия път сваля само новото.</p>
+
+      <ol class="steps">
+        <li>
+          <h2>Завлачи бутона в лентата с отметки</h2>
+          <a class="mark" id="mark" href="#mark">НБУ лекции</a>
+          <p>Не виждаш лентата? <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> я показва, а на Mac – <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>B</kbd>.</p>
+        </li>
+        <li>
+          <h2>Отвори Moodle</h2>
+          <p><a href="https://e-edu.nbu.bg/" target="_blank" rel="noopener">e-edu.nbu.bg</a></p>
+        </li>
+        <li>
+          <h2>Натисни отметката там</h2>
+          <p>Влез с профила си, избери курсове и ги запази. В Chrome и Edge отиват направо в папка, в другите браузъри – в ZIP файл.</p>
+        </li>
+      </ol>
+      <p class="touch">Това се прави на компютър: на телефон няма къде да завлачиш бутона.</p>
+    </div>
+  </header>
+
+  <main class="wide">
+    <picture>
+      <source srcset="preview-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="preview.webp" width="1360" height="800" alt="Списък с курсове вляво, материалите на избрания курс вдясно и бутон „Запази в папка“ долу.">
+    </picture>
+
+    <div class="pair">
+      <section>
+        <h2>Какво има в папката</h2>
+        <p>Файловете, папките, страниците, книгите, заданията и форумите на всеки курс, подредени по теми. „Съдържание.html“ ги отваря и без интернет.</p>
+        <p>Записите от виртуалните зали, тестовете, SCORM и H5P остават като линкове към Moodle.</p>
+        <p>Ако си пишеш бележки във файл и преподавателят го смени, твоето копие се пази отделно.</p>
+      </section>
+      <pre aria-label="Примерна папка">НБУ лекции
+├ <b>Съдържание.html</b>
+└ CITB302 Бази данни
+  ├ <b>Съдържание.html</b>
+  ├ 01 Въведение
+  │ └ Лекция 1.pdf
+  └ 02 Релационен модел
+    ├ Лекция 2.pptx
+    └ Упражнения
+      └ задачи.docx</pre>
+    </div>
+
+    <div class="pair">
+      <section>
+        <h2>Съвсем автоматично</h2>
+        <p>Скриптът <a href="nbu_lekcii.py" download>nbu_lekcii.py</a> прави същото без браузър и може да се пуска сам всеки ден. Работи и с папка, записана от отметката.</p>
+        <p class="source" hidden><a href="#">Как се настройва</a></p>
+      </section>
+      <section>
+        <h2>Какво става с паролата</h2>
+        <p>Пишеш я само в самия e-edu.nbu.bg и отива право там. Тази страница няма сървър, не пита за нея и не събира нищо.</p>
+        <p class="source" hidden><a href="#">Целият код</a></p>
+      </section>
+    </div>
+
+    <details>
+      <summary>Бутонът не се завлачва?</summary>
+      <p>Направи нова отметка на ръка, кръсти я „НБУ лекции“ и постави това за адрес:</p>
+      <p><button type="button" id="copy">Копирай адреса на отметката</button> <span role="status" id="copied"></span></p>
+    </details>
+  </main>
+
+  <footer class="wide">Неофициален инструмент, който не е свързан с Нов български университет.</footer>
+</body>
+</html>

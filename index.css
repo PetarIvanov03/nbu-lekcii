@@ -1,0 +1,72 @@
+@font-face { font-family: 'Sofia Sans'; font-weight: 1 1000; font-display: swap; src: url(fonts/sofia-sans-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 1 1000; font-display: swap; src: url(fonts/sofia-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+
+:root {
+  --paper: #f4f7f4;
+  --ink: #15231c;
+  --soft: #586a60;
+  --rule: #d6dfd8;
+  --link: #17624a;
+  --board: #1f4d3a;
+  --chalk: #f1f7f3;
+  --dust: #bdd3c7;
+  --mark: #ffe15a;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #111a15; --ink: #e5ede8; --soft: #9cafa4; --rule: #2c3b33; --link: #8ad8b5; --board: #1d4735; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 'Sofia Sans', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, p, ol, pre { margin: 0; padding: 0; }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.wide { width: min(100% - 48px, 1120px); margin-inline: auto; }
+
+header { padding: 72px 0 190px; background: var(--board); color: var(--chalk); }
+header a:not(.mark) { color: inherit; }
+header :focus-visible { outline-color: var(--chalk); }
+h1 { max-width: 21ch; font-size: clamp(36px, 5.6vw, 66px); line-height: 1.04; font-weight: 800; letter-spacing: -.022em; text-wrap: balance; }
+.lead { max-width: 58ch; text-wrap: pretty; margin-top: 22px; font-size: 20px; line-height: 1.5; color: var(--dust); }
+
+.steps { display: grid; grid-template-columns: 1.25fr .8fr 1.25fr; margin-top: 52px; border-top: 1px solid rgb(255 255 255 / .22); counter-reset: step; list-style: none; }
+.steps li { padding: 20px 28px 0; border-left: 1px solid rgb(255 255 255 / .22); counter-increment: step; }
+.steps li:first-child { padding-left: 0; border-left: 0; }
+.steps h2 { font-size: 19px; line-height: 1.3; font-weight: 700; }
+.steps h2::before { content: counter(step) '. '; color: var(--mark); }
+.steps p { margin-top: 10px; font-size: 16px; color: var(--dust); }
+.steps p a { color: var(--chalk); font-size: 18px; font-weight: 600; }
+
+.mark { display: inline-block; margin: 18px 0 8px; padding: 13px 26px; border-radius: 9px; background: var(--mark); color: #15231c; font-size: 21px; font-weight: 780; text-decoration: none; cursor: grab; }
+.mark:active { cursor: grabbing; }
+kbd { padding: 1px 6px; border: 1px solid rgb(255 255 255 / .35); border-radius: 4px; font: inherit; font-size: 14px; color: var(--chalk); }
+.drop { position: fixed; z-index: 1; inset: 0 0 auto; padding: 12px; background: var(--mark); color: #15231c; text-align: center; font-weight: 700; }
+.drop::before { content: '↑ '; }
+.touch { display: none; margin-top: 26px; color: var(--mark); font-weight: 600; }
+
+picture { display: block; margin-top: -130px; }
+picture img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule), 0 24px 60px -20px rgb(10 30 20 / .45); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 72px; margin-top: 72px; }
+main h2 { font-size: 26px; line-height: 1.2; font-weight: 760; letter-spacing: -.01em; }
+section p { max-width: 52ch; margin-top: 12px; }
+pre { overflow-x: auto; padding: 20px 24px; border: 1px solid var(--rule); border-radius: 10px; font: 15px/1.6 ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; color: var(--soft); }
+pre b { color: var(--link); }
+details { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--rule); }
+summary { width: fit-content; cursor: pointer; font-weight: 650; }
+details p { margin-top: 12px; }
+button { padding: 9px 16px; border: 1px solid var(--soft); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+footer { padding: 56px 0 48px; color: var(--soft); font-size: 15px; }
+
+@media (max-width: 820px) {
+  header { padding: 44px 0 150px; }
+  .lead { font-size: 18px; }
+  .steps { grid-template-columns: 1fr; margin-top: 36px; }
+  .steps li, .steps li:first-child { padding: 18px 0 20px; border: 0; border-bottom: 1px solid rgb(255 255 255 / .22); }
+  .pair { grid-template-columns: 1fr; margin-top: 52px; }
+  picture { margin-top: -110px; }
+}
+
+@media (hover: none) and (pointer: coarse) { .touch { display: block; } }
