@@ -36,6 +36,7 @@ document.querySelector('#copy').addEventListener('click', async () => {
 
 // Линкове към кода, ако страницата е в GitHub Pages: потребител.github.io/хранилище/
 const user = /^([\w-]+)\.github\.io$/.exec(location.hostname)?.[1];
+if (user === 'petarivanov03') document.querySelector('.report').hidden = false; // страницата за проблеми е на автора, не е за чуждо копие
 if (user) {
   const repo = `https://github.com/${user}/${location.pathname.split('/')[1] || location.hostname}`;
   for (const line of document.querySelectorAll('.source')) {
